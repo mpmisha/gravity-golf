@@ -1,4 +1,4 @@
-const CACHE='gravity-golf-v1';
+const CACHE='gravity-golf-v2';
 const assets=[
   './','./index.html','./styles.css','./grain.svg','./manifest.webmanifest',
   './js/main.js','./js/art.js','./js/audio.js','./js/physics.js','./js/i18n.js','./js/telemetry.js',

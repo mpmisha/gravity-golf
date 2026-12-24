@@ -16,7 +16,12 @@ const text = {
     'לוח גולף בחלל. ימינה ושמאלה לכיוון, למעלה ולמטה לעוצמה. אנטר או רווח לחבטה. אסקייפ לביטול או לחזרה לנקודת ההתחלה.'],
   aim:['Aim','כיוון'],
   power:['Power','עוצמה'],
-  economy:['Try to finish each hole in fewer shots.','נסו לסיים כל מסלול בפחות חבטות.'],
+  set:['Set','סדרה'],
+  prevSet:['Previous set','לסדרה הקודמת'],
+  nextSet:['Next set','לסדרה הבאה'],
+  done:['Completed','הושלמו'],
+  scoreKey:['Best shot count','שיא חבטות למסלול'],
+  setWin:['Set complete!','סיימתם את הסדרה!'],
   escape:['Try a softer shot','נסו חבטה עדינה יותר'],
   planet:['Aim a little wider','נסו לכוון קצת יותר הצידה'],
   orbit:['Try a little more power','נסו להוסיף קצת עוצמה'],
@@ -28,7 +33,7 @@ const text = {
   next:['Next hole','למסלול הבא'],
   win:['Nice shot!','יופי של חבטה!'],
   ace:['Hole in one!','בחבטה אחת!'],
-  all:['All nine complete!','סיימתם את כל התשעה!'],
+  all:['All 90 complete!','סיימתם את כל 90 המסלולים!'],
 };
 
 export function read(key) {

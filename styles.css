@@ -86,12 +86,19 @@ p { font-size:15px; line-height:1.35; font-weight:700 }
   background:radial-gradient(circle at 34px center,#fff5d8 10px,transparent 11px),#197555;
 }
 [dir=rtl] .toggle:after { transform:scaleX(-1) }
-#grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px }
+#select[open] { padding:14px; gap:11px }
+#pager { display:grid; grid-template-columns:46px 1fr 46px; align-items:center }
+#pager span { display:block; font-size:22px }
+[dir=rtl] #pager span { transform:scaleX(-1) }
+#setProgress { font-size:13px }
+#grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px }
 #grid button { min-height:60px; font-size:21px }
 #grid small { display:block; font-size:13px }
 .stars { font-size:36px; color:#ffbb28; -webkit-text-stroke:1.5px var(--ink) }
 @media(max-height:680px) {
   main { gap:7px; grid-template-rows:46px 30px minmax(0,1fr) 46px }
+  #grid button { min-height:52px; font-size:19px }
+  #levelTitle { font-size:21px }
 }
 @media (prefers-reduced-motion:no-preference) {
   dialog[open] { animation:rise .18s ease-out }

@@ -10,8 +10,17 @@ assert.equal(orbit.result,'orbit');
 assert.equal(orbit.points.length,1+5/dt);
 assert.deepEqual(orbit,trace(courses[3],-154,5));
 assert.equal(trace(courses[3],0,100).result,'planet');
-assert.ok(courses.length >= 9);
+assert.equal(courses.length,90);
+const layouts=new Set();
 for (const [index, course] of courses.entries()) {
+  // Paint, body order and horizontal reflection don't make a new route.
+  const [tee,cup,bodies]=course;
+  for(const mirror of [false,true]) {
+    const point=([x,y,r])=>[mirror?360-x:x,y,r];
+    const key=JSON.stringify([point(tee),point(cup),bodies.map(point).sort()]);
+    if(!mirror) assert.ok(!layouts.has(key),`Repeated layout on hole ${index+1}`);
+    layouts.add(key);
+  }
   const wins = new Map();
   function hit(x,y) {
     const {angle,power} = pull(x,y);
@@ -41,6 +50,7 @@ for (const [index, course] of courses.entries()) {
   console.log(index+1, center, '±', best, 'px');
   assert.ok(best >= 3, `Narrow release on hole ${index+1}`);
   const {angle,power} = pull(...center);
+  assert.ok(power>=1 && power<=99,`Keyboard power range on hole ${index+1}`);
   for (let a=angle-1; a<=angle+1; a++)
     for (let p=power-1; p<=power+1; p++)
       assert.equal(trace(course,a,p).result,'cup');

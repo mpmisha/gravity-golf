@@ -47,10 +47,13 @@ const best=courses.map((_,i)=>{
 });
 let level, shots, history, aim, drag, flight, lastAim, won, message;
 let animation, start, index;
-const buttons=courses.map((_,i)=>{
+const setSize=9, setCount=courses.length/setSize;
+let page, celebration;
+const buttons=Array.from({length:setSize},(_,slot)=>{
   const button=document.createElement('button');
   $('grid').append(button);
   button.onclick=()=>{
+    const i=page*setSize+slot;
     $('select').close();
     if(i!==level || won) reset(i);
     board.focus();
@@ -70,12 +73,16 @@ function updateControls() {
   $('action').setAttribute('aria-label',t(action));
   $('action').title=t(action);
 }
-function update() {
-  $('hole').textContent=level+1;
-  $('shots').textContent=shots;
-  $('best').textContent=best[level]??'–';
-  updateControls();
-  buttons.forEach((button,i)=>{
+function completed(set) {
+  return best.slice(set*setSize,(set+1)*setSize).filter(Boolean).length;
+}
+function showSet(set) {
+  page=(set+setCount)%setCount;
+  $('setTitle').textContent=`${t('set')} ${page+1}/${setCount}`;
+  $('setProgress').textContent=`${t('done')} ${completed(page)}/${setSize}`;
+  buttons.forEach((button,slot)=>{
+    const i=page*setSize+slot;
+    button.dataset.hole=i+1;
     button.textContent=i+1;
     button.setAttribute('aria-current',String(i===level));
     button.setAttribute('aria-label',`${t('hole')} ${i+1}${best[i]?`, ${t('best')} ${best[i]}`:''}`);
@@ -85,9 +92,18 @@ function update() {
       button.append(mark);
     }
   });
-  $('congrats').textContent=t(best.every(Boolean)&&level===courses.length-1?'all':shots===1?'ace':'win');
+}
+$('prevSet').onclick=()=>showSet(page-1);
+$('nextSet').onclick=()=>showSet(page+1);
+function update() {
+  $('hole').textContent=level+1;
+  $('shots').textContent=shots;
+  $('best').textContent=best[level]??'–';
+  updateControls();
+  if($('select').open) showSet(page);
+  $('congrats').textContent=t(celebration);
   $('result').textContent=`${t('hole')} ${level+1} · ${t('shots')} ${shots} · ${t('best')} ${best[level]??'–'}`;
-  $('next').textContent=t(level===courses.length-1?'levels':'next');
+  $('next').textContent=t(level===courses.length-1?'levels':(level+1)%setSize===0?'nextSet':'next');
   paint();
 }
 function reset(i) {
@@ -95,6 +111,7 @@ function reset(i) {
   save('gg_hole',i);
   shots=0;
   won=false;
+  celebration='win';
   history=aim=drag=flight=null;
   message='hint';
   lastAim={angle:0,power:60};
@@ -123,7 +140,11 @@ function tick(now) {
   }
   won=flight.result==='cup';
   if(won) {
+    const firstWin=!best[level];
     best[level]=Math.min(best[level]??Infinity,shots);
+    celebration=shots===1?'ace':'win';
+    if(firstWin && completed(Math.floor(level/setSize))===setSize)
+      celebration=best.every(Boolean)?'all':'setWin';
     save(`gg_best_${level}`,best[level]);
     audio.play('clearSingle');
     haptics.place();
@@ -208,8 +229,9 @@ function openMenu(id) {
     cancelAnimationFrame(animation);
     animation=null;
   }
+  if(id==='select') showSet(Math.floor(level/setSize));
   $(id).showModal();
-  if(id==='select') buttons[level].focus();
+  if(id==='select') buttons[level%setSize].focus();
 }
 for(const id of ['settings','select']) {
   $(id).querySelector('.close').onclick=()=>$(id).close();

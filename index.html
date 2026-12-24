@@ -54,8 +54,16 @@
   </dialog>
   <dialog id="select" aria-labelledby="levelTitle">
     <h2 id="levelTitle" data-t="levels"></h2>
+    <div id="pager">
+      <button id="prevSet" data-label="prevSet"><span>←</span></button>
+      <div aria-live="polite" aria-atomic="true">
+        <div id="setTitle"></div>
+        <small id="setProgress"></small>
+      </div>
+      <button id="nextSet" data-label="nextSet"><span>→</span></button>
+    </div>
     <div id="grid"></div>
-    <p data-t="economy"></p>
+    <p>✓ <span data-t="scoreKey"></span></p>
     <button class="close" data-t="close"></button>
   </dialog>
   <dialog id="win" aria-labelledby="congrats">
